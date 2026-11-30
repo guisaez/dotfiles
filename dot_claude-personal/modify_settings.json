@@ -1,0 +1,11 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /*
+  Manage only the statusLine key of Claude Code's settings.json; every other
+  key (plugins, model, ...) is left as Claude Code wrote it.
+*/ -}}
+{{- $settings := dict -}}
+{{- if .chezmoi.stdin -}}
+{{-   $settings = fromJson .chezmoi.stdin -}}
+{{- end -}}
+{{- $statusLine := dict "type" "command" "command" (joinPath .chezmoi.homeDir ".claude-personal/statusline.sh") -}}
+{{- $settings | setValueAtPath "statusLine" $statusLine | toPrettyJson }}
