@@ -1,0 +1,39 @@
+#!/bin/sh
+# Installs the packages the shell config needs, before chezmoi writes the dotfiles.
+# chezmoi re-runs this whenever the rendered script changes (on macOS that includes the Brewfile hash).
+set -eu
+
+{{ if eq .chezmoi.os "darwin" -}}
+# Brewfile hash: {{ include "Brewfile" | sha256sum }}
+
+load_brew() {
+  for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+    if [ -x "$b" ]; then
+      eval "$("$b" shellenv)"
+      return 0
+    fi
+  done
+  return 1
+}
+
+if ! command -v brew >/dev/null 2>&1 && ! load_brew; then
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  load_brew
+fi
+
+# --no-upgrade: install what's missing, don't upgrade on every apply.
+brew bundle --no-upgrade --file={{ joinPath .chezmoi.sourceDir "Brewfile" | quote }}
+
+{{ else if eq .chezmoi.os "linux" -}}
+# Debian/Ubuntu. The font isn't needed on a server; it comes from the local terminal.
+if command -v apt-get >/dev/null 2>&1; then
+  SUDO=""
+  if [ "$(id -u)" -ne 0 ]; then
+    SUDO="sudo"
+  fi
+  $SUDO apt-get update
+  $SUDO apt-get install -y zsh git curl make fzf neovim
+else
+  echo "install-packages: apt-get not found; install zsh git curl make fzf neovim manually" >&2
+fi
+{{ end -}}

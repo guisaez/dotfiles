@@ -26,9 +26,7 @@ tab-inherit-working-directory = true
 
 # ── Font ──────────────────────────────────────────────────────────────────────
 
-font-family        = Monaco
-font-family-italic = Menlo
-font-family-bold   = Menlo
+font-family        = FiraCode Nerd Font Mono
 font-size          = 12
 # Render text slightly bolder — useful on non-retina displays.
 font-thicken = true
@@ -55,7 +53,7 @@ shell-integration = detect
 #   ssh-env      — convert TERM to xterm-256color on SSH and propagate COLORTERM vars
 #   ssh-terminfo — auto-install Ghostty terminfo on remote hosts via infocmp/tic
 #   path         — add Ghostty's binary dir to PATH
-shell-integration-features = sudo, cursor, ssh-env, title, ssh-terminfo, path
+shell-integration-features = sudo, cursor, ssh-env, title, path
 
 # TERM value reported to the shell. Use `ghostty` for full feature support.
 # If Vim key protocols break, set keyprotocol in Vim: `:set keyprotocol=ghostty:kitty`
@@ -94,7 +92,7 @@ mouse-hide-while-typing  = true
 mouse-scroll-multiplier  = 2
 # Disable mouse reporting so selection always works regardless of app requests.
 # Toggle at runtime with the `toggle_mouse_reporting` keybind action.
-mouse-reporting = false
+mouse-reporting = true
 # Scroll to the bottom on keystroke or when there's no new output.
 scroll-to-bottom = keystroke, no-output
 
@@ -109,4 +107,4 @@ auto-update = check
 # ── Custom Shader ─────────────────────────────────────────────────────────────
 
 # Cursor warp effect shader.
-custom-shader = ~/.config/ghostty/shaders/cursor_warp.glsl
+custom-shader = ~/.config/ghostty/cursor_warp.glsl
