@@ -13,6 +13,11 @@ brew "asdf"
 brew "make"
 # Required by the oh-my-zsh zsh-interactive-cd plugin
 brew "fzf"
+# Prompt engine; ~/.zshrc loads ~/.config/ohmyposh/base.json
+tap "jandedobbeleer/oh-my-posh"
+brew "jandedobbeleer/oh-my-posh/oh-my-posh"
 
 # Nerd Font for powerlevel10k icons (~/.p10k.zsh uses nerdfont-v3)
 cask "font-fira-code-nerd-font"
+cask "font-hack-nerd-font"
+cask "font-jetbrains-mono-nerd-font"
