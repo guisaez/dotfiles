@@ -32,8 +32,15 @@ if command -v apt-get >/dev/null 2>&1; then
     SUDO="sudo"
   fi
   $SUDO apt-get update
-  $SUDO apt-get install -y zsh git curl make fzf neovim
+  $SUDO apt-get install -y zsh git curl unzip make fzf neovim
 else
-  echo "install-packages: apt-get not found; install zsh git curl make fzf neovim manually" >&2
+  echo "install-packages: apt-get not found; install zsh git curl unzip make fzf neovim manually" >&2
+fi
+
+# oh-my-posh prompt (~/.zshrc). No apt package; use the official installer
+# (needs curl + unzip) into ~/.local/bin, which ~/.zprofile puts on PATH.
+if ! command -v oh-my-posh >/dev/null 2>&1 && [ ! -x "$HOME/.local/bin/oh-my-posh" ]; then
+  mkdir -p "$HOME/.local/bin"
+  curl -s https://ohmyposh.dev/install.sh | bash -s -- -d "$HOME/.local/bin"
 fi
 {{ end -}}
