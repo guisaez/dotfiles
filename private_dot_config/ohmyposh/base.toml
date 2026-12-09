@@ -154,7 +154,6 @@ final_space = true
     background = 'transparent'
     type = 'text'
     style = 'plain'
-    foreground_templates = ['{{ if gt .Code 0 }}p:red{{ end }}']
 
 [[tooltips]]
   leading_diamond = ''
