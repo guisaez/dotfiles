@@ -149,7 +149,7 @@ final_space = true
   newline = true
 
   [[blocks.segments]]
-    template = '<#6C7086>╰─</>❯'
+    template = '<#6C7086>╰─</> {{ base .PWD }} ❯'
     foreground = 'p:green'
     background = 'transparent'
     type = 'text'
